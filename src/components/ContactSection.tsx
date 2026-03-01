@@ -23,8 +23,8 @@ export default function ContactSection() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
           {[
-            { href: "mailto:aamrfz@gmail.com", icon: <Mail className="w-4 h-4" />, label: "aamrfz@gmail.com" },
-            { href: undefined, icon: <MapPin className="w-4 h-4" />, label: "Dubai, UAE" },
+            { href: "mailto:aamrfz@gmail.com", icon: <Mail className="w-4 h-4" />, label: "aamrfz@gmail.com", iconContainerClass: "px-[1px]" },
+            { href: undefined, icon: <MapPin className="w-4 h-4" />, label: "Dubai, UAE", iconContainerClass: "" },
           ].map((item, i) => (
             <motion.div
               key={i}
@@ -35,7 +35,9 @@ export default function ContactSection() {
               viewport={{ once: true }}
               whileHover={{ scale: 1.02 }}
             >
-              <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
+              <div
+                className={`w-8 h-8 shrink-0 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary ${item.iconContainerClass}`}
+              >
                 {item.icon}
               </div>
               {item.href ? (
@@ -48,7 +50,10 @@ export default function ContactSection() {
             </motion.div>
           ))}
 
-          <motion.div
+          <motion.a
+            href="https://github.com/aamerfaiz"
+            target="_blank"
+            rel="noopener noreferrer"
             className="glass-matte rounded-xl p-4 flex items-center"
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -56,18 +61,16 @@ export default function ContactSection() {
             viewport={{ once: true }}
             whileHover={{ scale: 1.02 }}
           >
-            <a
-              href="https://github.com/aamerfaiz"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-mono text-sm text-text-secondary hover:text-primary transition-colors"
-            >
+            <span className="inline-flex items-center gap-2 font-mono text-sm text-text-secondary hover:text-primary transition-colors">
               <img src="/icons/github.svg" alt="GitHub" className="w-4 h-4" />
               GitHub
-            </a>
-          </motion.div>
+            </span>
+          </motion.a>
 
-          <motion.div
+          <motion.a
+            href="https://linkedin.com/in/aamerfaiz"
+            target="_blank"
+            rel="noopener noreferrer"
             className="glass-matte rounded-xl p-4 flex items-center"
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -75,16 +78,11 @@ export default function ContactSection() {
             viewport={{ once: true }}
             whileHover={{ scale: 1.02 }}
           >
-            <a
-              href="https://linkedin.com/in/aamerfaiz"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-mono text-sm text-text-secondary hover:text-primary transition-colors"
-            >
+            <span className="inline-flex items-center gap-2 font-mono text-sm text-text-secondary hover:text-primary transition-colors">
               <img src="/icons/linkedin.svg" alt="LinkedIn" className="w-4 h-4" />
               LinkedIn
-            </a>
-          </motion.div>
+            </span>
+          </motion.a>
         </div>
 
         <p className="font-mono text-xs text-text-subtle mt-16">
