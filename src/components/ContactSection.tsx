@@ -76,7 +76,7 @@ export default function ContactSection() {
             whileHover={{ scale: 1.02 }}
           >
             <a
-              href="https://linkedin.com/in/aamer-faiz"
+              href="https://linkedin.com/in/aamerfaiz"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 font-mono text-sm text-text-secondary hover:text-primary transition-colors"
